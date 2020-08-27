@@ -81,3 +81,41 @@ init_demands([], []).
 init_demands([req(Package, Constraint) | Rest], Demands) :-
     init_demands(Rest, Demands1),
     add_demand(Package, Constraint, Demands1, Demands).
+
+% --- backtracking solver -----------------------------------------------------
+
+assigned_ok([], _).
+assigned_ok([dep(Package, Constraint) | Rest], Assigned) :-
+    ( memberchk(Package=Version, Assigned) ->
+        satisfies(Version, Constraint)
+    ; true
+    ),
+    assigned_ok(Rest, Assigned).
+
+solve([], Assigned, _, Assigned).
+solve([Package | Rest], Assigned, Demands, Plan) :-
+    ( memberchk(Package=_, Assigned) ->
+        solve(Rest, Assigned, Demands, Plan)
+    ; memberchk(Package=Constraints, Demands),
+      findall(Version,
+              ( release(Package, Version, _), satisfies_all(Version, Constraints) ),
+              RawCandidates),
+      sort_versions(RawCandidates, Candidates),
+      member(Version, Candidates),
+      release(Package, Version, Deps),
+      add_constraints(Deps, Demands, Demands1, NewPackages),
+      assigned_ok(Deps, Assigned),
+      append(Rest, NewPackages, Queue1),
+      solve(Queue1, [Package=Version | Assigned], Demands1, Plan)
+    ).
+
+resolve_plan(Roots, Plan) :-
+    validate_roots(Roots),
+    roots_to_reqs(Roots, Reqs),
+    init_demands(Reqs, Demands0),
+    solve(Roots, [], Demands0, Plan0),
+    sort(Plan0, Plan).
+
+resolve_bundle(Roots, Plan, Order) :-
+    resolve_plan(Roots, Plan),
+    Order = Plan.
