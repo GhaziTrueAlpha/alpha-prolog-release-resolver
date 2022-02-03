@@ -6,3 +6,6 @@
 ## v0.4.0 — 2020-02-24
 - document Add backtracking constraint solver and latest-first plan selection implementation notes in DEVLOG
 
+## v0.7.0 — 2022-02-03
+- record Add topological install order with cycle detection implementation notes in DEVLOG
+
