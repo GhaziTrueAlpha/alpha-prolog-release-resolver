@@ -9,3 +9,6 @@
 ## v0.7.0 — 2022-02-03
 - record Add topological install order with cycle detection implementation notes in DEVLOG
 
+## v0.8.0 — 2022-02-18
+- summarize Add topological install order with cycle detection implementation notes in DEVLOG
+
