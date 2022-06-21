@@ -116,6 +116,46 @@ resolve_plan(Roots, Plan) :-
     solve(Roots, [], Demands0, Plan0),
     sort(Plan0, Plan).
 
+% --- install ordering --------------------------------------------------------
+
+all_in([], _).
+all_in([Item | Rest], Set) :-
+    memberchk(Item, Set),
+    all_in(Rest, Set).
+
+ready_pkg(Plan, Done, Package) :-
+    member(Package=Version, Plan),
+    release(Package, Version, Deps),
+    findall(Dep, (member(dep(Dep, _), Deps), member(Dep=_, Plan)), Deps0),
+    sort(Deps0, Deps),
+    all_in(Deps, Done).
+
+topo_step([], _, RevOrder, RevOrder) :- !.
+topo_step(Remaining, Plan, Done, RevOrder) :-
+    findall(Package, (member(Package, Remaining), ready_pkg(Plan, Done, Package)), Ready0),
+    sort(Ready0, Ready),
+    ( Ready == [] ->
+        throw(error(resolver_cycle(Remaining), context(install_order/2, _)))
+    ; Ready = [Pick | _],
+      select(Pick, Remaining, Rest),
+      topo_step(Rest, Plan, [Pick | Done], [Pick | RevOrder])
+    ).
+
+install_order(Plan, Order) :-
+    findall(Package, member(Package=_, Plan), Packages),
+    topo_step(Packages, Plan, [], RevOrder),
+    reverse(RevOrder, Order).
+
 resolve_bundle(Roots, Plan, Order) :-
     resolve_plan(Roots, Plan),
-    Order = Plan.
+    install_order(Plan, Order).
+
+print_resolution(Plan, Order) :-
+    length(Plan, Count),
+    format("Resolved ~w packages.~n", [Count]),
+    forall(member(Package=Version, Plan), format("  ~w ~w~n", [Package, Version])),
+    ( Order == [] ->
+        format("Install order: (empty)~n", [])
+    ; atomic_list_concat(Order, ' -> ', Chain),
+      format("Install order: ~w~n", [Chain])
+    ).
