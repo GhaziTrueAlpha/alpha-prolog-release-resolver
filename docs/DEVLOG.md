@@ -12,3 +12,6 @@
 ## v0.8.0 — 2022-02-18
 - summarize Add topological install order with cycle detection implementation notes in DEVLOG
 
+## v0.10.0 — 2022-06-24
+- prepare Add reporting and export_tool fixtures for conflict and exact-pin scenarios implementation notes...
+
