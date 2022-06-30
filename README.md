@@ -4,15 +4,15 @@
 
 **Stack:** Prolog
 
-**Status:** v0.10.0 development checkpoint (2022-06-24)
+**Status:** v0.11.0 development checkpoint (2022-06-30)
 
 ## Recent checkpoints
-- v0.5.0 (2020-08-27): Add backtracking constraint solver and latest-first plan selection
 - v0.6.0 (2022-02-01): Add first resolver tests for latest plan and version ordering
 - v0.7.0 (2022-02-03): record Add topological install order with cycle detection implementation notes in DEVLOG
 - v0.8.0 (2022-02-18): summarize Add topological install order with cycle detection implementation notes in DEVLOG
 - v0.9.0 (2022-06-21): Add topological install order with cycle detection
 - v0.10.0 (2022-06-24): prepare Add reporting and export_tool fixtures for conflict and exact-pin scenarios implementation notes...
+- v0.11.0 (2022-06-30): summarize Add reporting and export_tool fixtures for conflict and exact-pin scenarios implementation notes...
 
 ## Next milestone
 - v0.12.0: Add reporting and export_tool fixtures for conflict and exact-pin scenarios

@@ -15,3 +15,6 @@
 ## v0.10.0 — 2022-06-24
 - prepare Add reporting and export_tool fixtures for conflict and exact-pin scenarios implementation notes...
 
+## v0.11.0 — 2022-06-30
+- summarize Add reporting and export_tool fixtures for conflict and exact-pin scenarios implementation notes...
+
