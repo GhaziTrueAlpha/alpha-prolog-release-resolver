@@ -3,6 +3,8 @@
 release(app, '3.2.0', [dep(http, major(2)), dep(json, min(1,4)), dep(auth, major(1))]).
 release(app, '3.1.0', [dep(http, major(2)), dep(json, min(1,3)), dep(auth, major(1))]).
 release(app, '2.9.0', [dep(http, major(1)), dep(auth, major(1))]).
+release(reporting, '1.0.0', [dep(json, exact('1.2.0')), dep(metrics, any)]).
+release(export_tool, '1.0.0', [dep(json, exact('1.4.0')), dep(http, major(2))]).
 release(http, '2.4.0', [dep(tls, min(1,3)), dep(metrics, any)]).
 release(http, '2.1.0', [dep(tls, min(1,2)), dep(metrics, any)]).
 release(http, '1.8.0', [dep(tls, min(1,1))]).
