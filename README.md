@@ -4,15 +4,15 @@
 
 **Stack:** Prolog
 
-**Status:** v0.11.0 development checkpoint (2022-06-30)
+**Status:** v0.14.0 development checkpoint (2022-09-29)
 
 ## Recent checkpoints
-- v0.6.0 (2022-02-01): Add first resolver tests for latest plan and version ordering
-- v0.7.0 (2022-02-03): record Add topological install order with cycle detection implementation notes in DEVLOG
-- v0.8.0 (2022-02-18): summarize Add topological install order with cycle detection implementation notes in DEVLOG
 - v0.9.0 (2022-06-21): Add topological install order with cycle detection
 - v0.10.0 (2022-06-24): prepare Add reporting and export_tool fixtures for conflict and exact-pin scenarios implementation notes...
 - v0.11.0 (2022-06-30): summarize Add reporting and export_tool fixtures for conflict and exact-pin scenarios implementation notes...
+- v0.12.0 (2022-07-08): Add reporting and export_tool fixtures for conflict and exact-pin scenarios
+- v0.13.0 (2022-09-27): Add dead-end search that isolates constraint conflicts and missing packages
+- v0.14.0 (2022-09-29): tighten Add human-readable resolution and conflict report printer implementation notes in DEVLOG
 
 ## Next milestone
-- v0.12.0: Add reporting and export_tool fixtures for conflict and exact-pin scenarios
+- v0.15.0: Add human-readable resolution and conflict report printer

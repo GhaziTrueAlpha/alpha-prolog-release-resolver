@@ -18,3 +18,6 @@
 ## v0.11.0 — 2022-06-30
 - summarize Add reporting and export_tool fixtures for conflict and exact-pin scenarios implementation notes...
 
+## v0.14.0 — 2022-09-29
+- tighten Add human-readable resolution and conflict report printer implementation notes in DEVLOG
+
