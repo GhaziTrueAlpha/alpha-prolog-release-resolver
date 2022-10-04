@@ -21,3 +21,6 @@
 ## v0.14.0 — 2022-09-29
 - tighten Add human-readable resolution and conflict report printer implementation notes in DEVLOG
 
+## v0.16.0 — 2022-10-04
+- clarify Cover install order, exact pins, conflicts, cycles and missing packages in tests implementation...
+
