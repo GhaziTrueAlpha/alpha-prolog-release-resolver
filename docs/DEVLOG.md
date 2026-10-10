@@ -24,3 +24,6 @@
 ## v0.16.0 — 2022-10-04
 - clarify Cover install order, exact pins, conflicts, cycles and missing packages in tests implementation...
 
+## v0.19.0 — 2026-10-10
+- capture Add edge and catalog integrity tests for resolver implementation notes in DEVLOG
+
