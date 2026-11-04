@@ -2,7 +2,8 @@
    atomic_list_concat([Dir, '..', 'resolver.pl'], '/', ResolverPath),
    atomic_list_concat([Dir, '..', 'resolver_diag.pl'], '/', DiagPath),
    atomic_list_concat([Dir, '..', 'resolver_show.pl'], '/', ShowPath),
-   consult(ResolverPath), consult(DiagPath), consult(ShowPath).
+   atomic_list_concat([Dir, '..', 'resolver_catalog_check.pl'], '/', CheckPath),
+   consult(ResolverPath), consult(DiagPath), consult(ShowPath), consult(CheckPath).
 
 :- use_module(library(plunit)).
 
@@ -52,5 +53,26 @@ test(missing_package_reported, [cleanup(retractall(release(broken_app, _, _)))])
     \+ resolve_bundle([broken_app], _, _),
     diagnose_roots([broken_app], Findings),
     memberchk(finding(ghost, missing_package, _), Findings).
+
+test(duplicate_roots_are_idempotent) :-
+    resolve_bundle([app, app], Plan1, Order1),
+    resolve_bundle([app], Plan2, Order2),
+    Plan1 == Plan2, Order1 == Order2.
+
+test(empty_roots_give_empty_plan, [true(Plan == []), true(Order == [])]) :-
+    resolve_bundle([], Plan, Order).
+
+test(reporting_alone_uses_exact_json, [true(memberchk(json='1.2.0', Plan)),
+                                       true(Order == [json, metrics, reporting])]) :-
+    resolve_bundle([reporting], Plan, Order).
+
+test(catalog_clean, [true(Issues == [])]) :-
+    catalog_issues(Issues).
+
+test(catalog_validator_catches_problems, [cleanup(retractall(release(bad_pkg, _, _)))]) :-
+    assertz(release(bad_pkg, '1.2', [dep(ghost, major(1))])),
+    catalog_issues(Issues),
+    memberchk(issue(bad_pkg, '1.2', invalid_version), Issues),
+    memberchk(issue(bad_pkg, '1.2', missing_dependency(ghost)), Issues).
 
 :- end_tests(resolver).
