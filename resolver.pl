@@ -141,7 +141,27 @@ topo_step(Remaining, Plan, Done, RevOrder) :-
       topo_step(Rest, Plan, [Pick | Done], [Pick | RevOrder])
     ).
 
+plan_complete(Plan) :-
+    forall(member(Package=Version, Plan),
+           ( release(Package, Version, Deps),
+             forall(member(dep(Dep, _), Deps), member(Dep=_, Plan))
+           )).
+
+check_plan_complete(Plan) :-
+    ( plan_complete(Plan) ->
+        true
+    ; findall(Package-Dep,
+              ( member(Package=Version, Plan),
+                release(Package, Version, Deps),
+                member(dep(Dep, _), Deps),
+                \+ member(Dep=_, Plan)
+              ),
+              Missing),
+      throw(error(resolver_incomplete_plan(Missing), context(install_order/2, _)))
+    ).
+
 install_order(Plan, Order) :-
+    check_plan_complete(Plan),
     findall(Package, member(Package=_, Plan), Packages),
     topo_step(Packages, Plan, [], RevOrder),
     reverse(RevOrder, Order).

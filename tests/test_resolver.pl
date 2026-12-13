@@ -75,4 +75,13 @@ test(catalog_validator_catches_problems, [cleanup(retractall(release(bad_pkg, _,
     memberchk(issue(bad_pkg, '1.2', invalid_version), Issues),
     memberchk(issue(bad_pkg, '1.2', missing_dependency(ghost)), Issues).
 
+test(rejects_non_atom_root) :-
+    catch((resolve_bundle([42], _, _), fail), error(resolver_input(non_atom_root(42)), _), true).
+
+test(incomplete_plan_rejected, [cleanup(retractall(release(orphan_parent, _, _)))]) :-
+    assertz(release(orphan_parent, '1.0.0', [dep(ghost, any)])),
+    catch(install_order([orphan_parent='1.0.0'], _),
+          error(resolver_incomplete_plan(Missing), _), true),
+    Missing == [orphan_parent-ghost].
+
 :- end_tests(resolver).

@@ -1,18 +1,37 @@
 # Prolog Release Train Resolver
 
-> Platform teams waste hours untangling transitive version conflicts when cutting a release train. This SWI-Prolog resolver picks the newest mutually compatible package set, emits a dependency-safe install order, and explains dead-end constraints when no plan exists.
+Platform teams waste hours untangling transitive version conflicts when cutting a release train. This SWI-Prolog resolver picks the newest mutually compatible package set, emits a dependency-safe install order, and explains dead-end constraints when no plan exists.
 
-**Stack:** Prolog
+**Stack:** Prolog  
+**Edition:** Public  
+**Maintainer:** Alpha Insiders
 
-**Status:** v0.19.0 development checkpoint (2026-10-10)
+## Features
+- Latest-first backtracking solver for major, minimum and exact version pins
+- Topological install order with explicit cycle detection
+- Dead-end diagnosis naming conflicting constraints or missing packages
+- Catalog integrity audit and PLUnit regression suite
 
-## Recent checkpoints
-- v0.14.0 (2022-09-29): tighten Add human-readable resolution and conflict report printer implementation notes in DEVLOG
-- v0.15.0 (2022-10-02): Add human-readable resolution and conflict report printer
-- v0.16.0 (2022-10-04): clarify Cover install order, exact pins, conflicts, cycles and missing packages in tests implementation...
-- v0.17.0 (2026-09-19): Cover install order, exact pins, conflicts, cycles and missing packages in tests
-- v0.18.0 (2026-10-08): Add catalog integrity audit for versions, constraints and missing dependencies
-- v0.19.0 (2026-10-10): capture Add edge and catalog integrity tests for resolver implementation notes in DEVLOG
+## Quick start
+```bash
+Run swipl -q -s resolver.pl -s resolver_diag.pl -s resolver_show.pl -g "show([app])" -t halt from the project root to resolve the sample train, or pass [app,reporting] to see the conflict report. Run swipl -q -s tests/test_resolver.pl -g run_tests -t halt for tests.
+```
 
-## Next milestone
-- v0.20.0: Add edge and catalog integrity tests for resolver
+## Project layout
+- `CHANGELOG.md`
+- `LICENSE`
+- `README.md`
+- `VERSION`
+- `catalog.pl`
+- `docs/DEVLOG.md`
+- `resolver.pl`
+- `resolver_catalog_check.pl`
+- `resolver_diag.pl`
+- `resolver_show.pl`
+- `tests/test_resolver.pl`
+
+## Versioning
+This repository follows a versioned commit timeline: each commit in the history records a concrete milestone, starting from 0.1.0 up to v1.0.0. See `CHANGELOG.md` for the full release timeline.
+
+## License
+MIT © 2026 Alpha Insiders
